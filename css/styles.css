@@ -2768,6 +2768,13 @@ footer h2 {
   height: auto;
 }
 
+@media (min-width: 900px) {
+  .home-banner {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+}
+
 .home-banner:hover {
   transform: translateY(-3px);
   box-shadow: 0 18px 40px rgba(13, 27, 42, 0.16);
