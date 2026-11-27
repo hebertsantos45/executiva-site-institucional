@@ -2748,3 +2748,40 @@ footer h2 {
     font-size: 1rem;
   }
 }
+
+
+/* Banner clicável (home) */
+.home-banner {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-3xl);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.home-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(13, 27, 42, 0.16);
+}
+
+.home-banner:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-banner,
+  .home-banner:hover {
+    transform: none;
+    transition: none;
+  }
+}
