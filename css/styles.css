@@ -2925,7 +2925,7 @@ body.lightbox-open {
 
 .partner-card {
   display: flex;
-  flex: 1 1 180px;
+  flex: 1 1 200px;
   align-items: center;
   justify-content: center;
   max-width: 232px;
