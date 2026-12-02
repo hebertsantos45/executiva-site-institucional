@@ -447,3 +447,104 @@
 
   initFadeSlider({ rootId: 'supportSlider', dotsId: 'supportDots', delay: 5500 });
 })();
+
+// Ampliação das imagens do catálogo
+(function () {
+  const zoomable = document.querySelectorAll('.equipment-card .equipment-img img');
+  if (!zoomable.length) return;
+
+  let overlay = null;
+  let bigImage = null;
+  let caption = null;
+  let closeButton = null;
+  let lastFocused = null;
+
+  function build() {
+    overlay = document.createElement('div');
+    overlay.className = 'lightbox';
+    overlay.hidden = true;
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Imagem ampliada do equipamento');
+    overlay.innerHTML =
+      '<button type="button" class="lightbox-close" aria-label="Fechar imagem ampliada">' +
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>' +
+      '</button>' +
+      '<figure class="lightbox-figure">' +
+      '<img class="lightbox-img" alt="">' +
+      '<figcaption class="lightbox-caption"></figcaption>' +
+      '</figure>';
+    document.body.appendChild(overlay);
+
+    bigImage = overlay.querySelector('.lightbox-img');
+    caption = overlay.querySelector('.lightbox-caption');
+    closeButton = overlay.querySelector('.lightbox-close');
+
+    closeButton.addEventListener('click', close);
+
+    overlay.addEventListener('click', function (event) {
+      if (event.target === overlay) close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (overlay.hidden) return;
+      if (event.key === 'Escape' || event.key === 'Esc') {
+        close();
+        return;
+      }
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        closeButton.focus();
+      }
+    });
+  }
+
+  function open(trigger) {
+    if (!overlay) build();
+
+    lastFocused = trigger;
+    const card = trigger.closest('.equipment-card');
+    const nameEl = card ? card.querySelector('.equipment-name') : null;
+    const name = nameEl ? nameEl.textContent.trim() : trigger.alt;
+
+    bigImage.src = trigger.currentSrc || trigger.src;
+    bigImage.alt = trigger.alt || name;
+    caption.textContent = name;
+
+    overlay.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeButton.focus();
+  }
+
+  function close() {
+    if (!overlay || overlay.hidden) return;
+
+    overlay.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    bigImage.removeAttribute('src');
+
+    if (lastFocused && document.body.contains(lastFocused)) {
+      lastFocused.focus();
+    }
+  }
+
+  zoomable.forEach(function (img) {
+    img.setAttribute('role', 'button');
+    img.setAttribute('tabindex', '0');
+    img.setAttribute(
+      'aria-label',
+      'Ampliar imagem: ' + (img.alt || 'equipamento')
+    );
+
+    img.addEventListener('click', function () {
+      open(img);
+    });
+
+    img.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+        event.preventDefault();
+        open(img);
+      }
+    });
+  });
+})();
