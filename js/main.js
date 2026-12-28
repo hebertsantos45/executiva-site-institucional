@@ -255,14 +255,15 @@
 
     guiaForm.addEventListener('change', () => {
       const data = new FormData(guiaForm);
+      const tipo = data.get('tipo');
       const cor = data.get('cor');
       const papel = data.get('papel');
-      if (!data.get('volume') || !cor || !papel) return;
+      if (!tipo || !data.get('volume') || !cor || !papel) return;
 
       // O volume vira velocidade mínima; quem imprime A3 também atende A4, mas fica depois
-      const indicadas = candidatas
+      const buscar = (t) => candidatas
         .filter((c) =>
-          c.dataset.category.endsWith('-' + cor) &&
+          c.dataset.category === t + '-' + cor &&
           Number(c.dataset.ppm) >= Number(data.get('volume')) &&
           (papel === 'a4' || c.dataset.papel === 'a3'))
         .sort((a, b) =>
@@ -270,13 +271,20 @@
           a.dataset.ppm - b.dataset.ppm)
         .slice(0, 3);
 
+      // Nem toda combinação tem impressora simples (nenhuma é A3): aí indica multifuncional
+      let indicadas = buscar(tipo);
+      const trocou = !indicadas.length;
+      if (trocou) indicadas = buscar('multifuncionais');
+
       const respostas = Array.from(guiaForm.querySelectorAll('input:checked'))
         .map((i) => i.nextElementSibling.textContent);
-      const extra = '\n\nPáginas por mês: ' + respostas[0] + '\nCores: ' + respostas[1] + '\nPapel: ' + respostas[2];
+      const extra = '\n\nTipo: ' + respostas[0] + '\nPáginas por mês: ' + respostas[1] + '\nCores: ' + respostas[2] + '\nPapel: ' + respostas[3];
 
-      document.getElementById('guiaStatus').textContent = indicadas.length === 1
-        ? 'Esta é a máquina indicada para você:'
-        : 'Estas são as ' + indicadas.length + ' máquinas indicadas para você:';
+      document.getElementById('guiaStatus').textContent =
+        (trocou ? 'Não temos uma impressora simples com essas características, mas uma multifuncional atende. ' : '') +
+        (indicadas.length === 1
+          ? 'Esta é a máquina indicada para você:'
+          : 'Estas são as ' + indicadas.length + ' máquinas indicadas para você:');
       document.getElementById('guiaResultado').replaceChildren(...indicadas.map((c) => {
         const card = c.cloneNode(true);
         card.style.display = '';

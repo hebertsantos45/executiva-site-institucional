@@ -6,7 +6,7 @@
 <title>Equipamentos para Locação | Impressoras e Multifuncionais | Executiva</title>
 <meta name="description" content="Catálogo de impressoras, multifuncionais, plotters, scanners, etiquetas e produção gráfica disponíveis para locação com suporte técnico da Executiva.">
 <link rel="icon" href="imagens/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/styles.css?v=20261228a">
+<link rel="stylesheet" href="css/styles.css?v=20261228b">
 </head>
 <body>
 
@@ -116,10 +116,18 @@
 
   <section class="container py-12">
     <details id="guia" class="card guia">
-      <summary>Qual máquina serve para mim? <span>Responda 3 perguntas e veja as indicadas</span></summary>
+      <summary>Qual máquina serve para mim? <span>Responda 4 perguntas e veja as indicadas</span></summary>
+      <div class="guia-corpo">
       <form id="guiaForm">
         <fieldset class="guia-pergunta">
-          <legend class="form-label">1. Quantas páginas vocês imprimem por mês?</legend>
+          <legend class="form-label">1. Multifuncional ou apenas impressora?</legend>
+          <div class="flex flex-wrap gap-2">
+            <label><input type="radio" name="tipo" value="multifuncionais" class="sr-only"><span class="chip chip-inactive">Multifuncional (imprime, copia e digitaliza)</span></label>
+            <label><input type="radio" name="tipo" value="impressora" class="sr-only"><span class="chip chip-inactive">Apenas impressora</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="guia-pergunta">
+          <legend class="form-label">2. Quantas páginas vocês imprimem por mês?</legend>
           <div class="flex flex-wrap gap-2">
             <label><input type="radio" name="volume" value="0" class="sr-only"><span class="chip chip-inactive">Até 3 mil</span></label>
             <label><input type="radio" name="volume" value="40" class="sr-only"><span class="chip chip-inactive">De 3 mil a 10 mil</span></label>
@@ -127,14 +135,14 @@
           </div>
         </fieldset>
         <fieldset class="guia-pergunta">
-          <legend class="form-label">2. Precisa imprimir em cores?</legend>
+          <legend class="form-label">3. Precisa imprimir em cores?</legend>
           <div class="flex flex-wrap gap-2">
             <label><input type="radio" name="cor" value="color" class="sr-only"><span class="chip chip-inactive">Sim, em cores</span></label>
             <label><input type="radio" name="cor" value="pb" class="sr-only"><span class="chip chip-inactive">Não, só preto e branco</span></label>
           </div>
         </fieldset>
         <fieldset class="guia-pergunta">
-          <legend class="form-label">3. Qual o maior tamanho de papel?</legend>
+          <legend class="form-label">4. Qual o maior tamanho de papel?</legend>
           <div class="flex flex-wrap gap-2">
             <label><input type="radio" name="papel" value="a4" class="sr-only"><span class="chip chip-inactive">A4</span></label>
             <label><input type="radio" name="papel" value="a3" class="sr-only"><span class="chip chip-inactive">A3</span></label>
@@ -143,6 +151,7 @@
       </form>
       <p id="guiaStatus" class="text-sm text-muted" role="status"></p>
       <div id="guiaResultado" class="grid-4 grid-2-sm grid-3-md gap-6 mt-6"></div>
+      </div>
     </details>
 
     <div class="flex flex-col gap-6">
@@ -1021,6 +1030,6 @@
   <span>Falar no WhatsApp</span>
 </a>
 
-<script defer src="js/main.js?v=20261228a"></script>
+<script defer src="js/main.js?v=20261228b"></script>
 </body>
 </html>
