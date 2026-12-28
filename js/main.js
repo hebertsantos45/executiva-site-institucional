@@ -189,7 +189,7 @@
     }
 
     if (noResults) {
-      noResults.style.display = visible === 0 ? '' : 'none';
+      noResults.classList.toggle('hidden', visible !== 0);
     }
   }
 
