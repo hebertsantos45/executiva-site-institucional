@@ -37,6 +37,16 @@
   --gradient-surface: linear-gradient(180deg, rgba(30, 58, 138, 0.06), transparent);
   --gradient-tech: radial-gradient(60% 60% at 80% 10%, rgba(59, 91, 219, 0.28), transparent 70%);
 
+  --faixa-marca: linear-gradient(90deg,
+    #9552a7 0% 12.5%,
+    #f7b5d3 12.5% 25%,
+    #f91e91 25% 37.5%,
+    #00c9db 37.5% 50%,
+    #00b3f1 50% 62.5%,
+    #a9d502 62.5% 75%,
+    #e3e900 75% 87.5%,
+    #ff9900 87.5% 100%);
+
   --shadow-soft: 0 1px 2px rgba(15, 31, 71, 0.06), 0 8px 24px -12px rgba(15, 31, 71, 0.18);
   --shadow-card: 0 2px 6px rgba(15, 31, 71, 0.06), 0 24px 48px -28px rgba(15, 31, 71, 0.28);
   --shadow-glow: 0 18px 40px -18px rgba(30, 58, 138, 0.45);
@@ -3030,4 +3040,62 @@ body.lightbox-open {
     transform: none;
     transition: none;
   }
+}
+
+/* ===========================
+   Faixa de cores da logomarca
+   =========================== */
+.section-eyebrow::before,
+.page-header-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 4rem;
+  height: 3px;
+  margin-right: 0.75rem;
+  border-radius: 9999px;
+  background-image: var(--faixa-marca);
+  vertical-align: middle;
+}
+
+.stats::after,
+.site-footer::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background-image: var(--faixa-marca);
+}
+
+.steps-marca li {
+  position: relative;
+}
+
+/* Cada etapa mostra um quarto da faixa; juntas, formam a faixa inteira */
+.steps-marca li::before {
+  content: '';
+  position: absolute;
+  top: calc(1.5rem - 2px);
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-image: var(--faixa-marca);
+  background-size: 400% 100%;
+}
+
+.steps-marca li:nth-child(2)::before { background-position: 33.333% 0; }
+.steps-marca li:nth-child(3)::before { background-position: 66.667% 0; }
+.steps-marca li:nth-child(4)::before { background-position: 100% 0; }
+
+.steps-marca .step-number {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  margin-top: 0;
+  border: 3px solid var(--color-primary);
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-size: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .steps-marca li:not(:last-child)::before { right: -1.5rem; }
 }
