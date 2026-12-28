@@ -236,7 +236,7 @@
     const link = card.querySelector('.equipment-link');
     const nome = card.querySelector('.equipment-name').textContent.trim();
     const text = 'Olá! Vi no site e gostaria de um orçamento de locação: *' + nome + '*.' + (extra || '');
-    link.href = 'https://api.whatsapp.com/send?phone=5571996363349&text=' + encodeURIComponent(text);
+    link.href = 'https://api.whatsapp.com/send?phone=5571992270657&text=' + encodeURIComponent(text);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = 'Pedir orçamento no WhatsApp →';
