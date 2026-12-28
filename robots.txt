@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://hebertsantos45.github.io/executiva-site-institucional/sitemap.xml
