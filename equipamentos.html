@@ -6,7 +6,7 @@
 <title>Equipamentos para Locação | Impressoras e Multifuncionais | Executiva</title>
 <meta name="description" content="Catálogo de impressoras, multifuncionais, plotters, scanners, etiquetas e produção gráfica disponíveis para locação com suporte técnico da Executiva.">
 <link rel="icon" href="imagens/favicon.png" type="image/png">
-<link rel="stylesheet" href="css/styles.css?v=20261202d">
+<link rel="stylesheet" href="css/styles.css?v=20261228a">
 </head>
 <body>
 
@@ -115,6 +115,36 @@
   </section>
 
   <section class="container py-12">
+    <details id="guia" class="card guia">
+      <summary>Qual máquina serve para mim? <span>Responda 3 perguntas e veja as indicadas</span></summary>
+      <form id="guiaForm">
+        <fieldset class="guia-pergunta">
+          <legend class="form-label">1. Quantas páginas vocês imprimem por mês?</legend>
+          <div class="flex flex-wrap gap-2">
+            <label><input type="radio" name="volume" value="0" class="sr-only"><span class="chip chip-inactive">Até 3 mil</span></label>
+            <label><input type="radio" name="volume" value="40" class="sr-only"><span class="chip chip-inactive">De 3 mil a 10 mil</span></label>
+            <label><input type="radio" name="volume" value="50" class="sr-only"><span class="chip chip-inactive">Mais de 10 mil</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="guia-pergunta">
+          <legend class="form-label">2. Precisa imprimir em cores?</legend>
+          <div class="flex flex-wrap gap-2">
+            <label><input type="radio" name="cor" value="color" class="sr-only"><span class="chip chip-inactive">Sim, em cores</span></label>
+            <label><input type="radio" name="cor" value="pb" class="sr-only"><span class="chip chip-inactive">Não, só preto e branco</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="guia-pergunta">
+          <legend class="form-label">3. Qual o maior tamanho de papel?</legend>
+          <div class="flex flex-wrap gap-2">
+            <label><input type="radio" name="papel" value="a4" class="sr-only"><span class="chip chip-inactive">A4</span></label>
+            <label><input type="radio" name="papel" value="a3" class="sr-only"><span class="chip chip-inactive">A3</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <p id="guiaStatus" class="text-sm text-muted" role="status"></p>
+      <div id="guiaResultado" class="grid-4 grid-2-sm grid-3-md gap-6 mt-6"></div>
+    </details>
+
     <div class="flex flex-col gap-6">
       <div class="relative max-w-xl">
         <span class="text-muted pointer-events-none absolute" style="left: 1rem; top: 50%; transform: translateY(-50%);" aria-hidden="true">🔍</span>
@@ -168,7 +198,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-name="kyocera taskalfa 2554ci">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-ppm="25" data-papel="a3" data-name="kyocera taskalfa 2554ci">
         <div class="equipment-img">
           <img src="imagens/kyocera-taskalfa-2554ci.webp" alt="Kyocera TASKalfa 2554ci" loading="lazy" decoding="async">
         </div>
@@ -188,7 +218,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-name="kyocera ecosys m3655idn">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-ppm="55" data-papel="a4" data-name="kyocera ecosys m3655idn">
         <div class="equipment-img">
           <img src="imagens/kyocera-ecosys-m3655idn.webp" alt="Kyocera ECOSYS M3655idn" loading="lazy" decoding="async">
         </div>
@@ -208,7 +238,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-name="kyocera ecosys m2040dn">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-ppm="40" data-papel="a4" data-name="kyocera ecosys m2040dn">
         <div class="equipment-img">
           <img src="imagens/kyocera-ecosys-m2040dn.webp" alt="Kyocera ECOSYS M2040dn" loading="lazy" decoding="async">
         </div>
@@ -228,7 +258,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="impressora-pb" data-brand="Kyocera" data-name="kyocera ecosys p3045dn">
+      <article class="equipment-card reveal h-full" data-category="impressora-pb" data-brand="Kyocera" data-ppm="45" data-papel="a4" data-name="kyocera ecosys p3045dn">
         <div class="equipment-img">
           <img src="imagens/kyocera-ecosys-p3045dn.webp" alt="Kyocera ECOSYS P3045dn" loading="lazy" decoding="async">
         </div>
@@ -247,7 +277,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="impressora-pb" data-brand="Kyocera" data-name="kyocera ecosys pa5500x">
+      <article class="equipment-card reveal h-full" data-category="impressora-pb" data-brand="Kyocera" data-ppm="57" data-papel="a4" data-name="kyocera ecosys pa5500x">
         <div class="equipment-img">
           <img src="imagens/Kyocera - ECOSYS PA5500x.jpg" alt="Kyocera ECOSYS PA5500x" loading="lazy" decoding="async">
         </div>
@@ -267,7 +297,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Canon" data-name="canon imagerunner ir1643if">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Canon" data-ppm="43" data-papel="a4" data-name="canon imagerunner ir1643if">
         <div class="equipment-img">
           <img src="imagens/canon-imagerunner-ir1643if.webp" alt="Canon imageRUNNER iR1643iF" loading="lazy" decoding="async">
         </div>
@@ -286,7 +316,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Canon" data-name="canon color imageclass x mf1538c">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Canon" data-ppm="38" data-papel="a4" data-name="canon color imageclass x mf1538c">
         <div class="equipment-img">
           <img src="imagens/canon-color-imageclass-x-mf1538c.webp" alt="Canon Color imageCLASS X MF1538C" loading="lazy" decoding="async">
         </div>
@@ -366,7 +396,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-name="kyocera ecosys ma4000icfx">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-ppm="40" data-papel="a4" data-name="kyocera ecosys ma4000icfx">
         <div class="equipment-img">
           <img src="imagens/kyocera-ecosys-ma4000icfx.webp" alt="Kyocera ECOSYS MA4000icfx" loading="lazy" decoding="async">
         </div>
@@ -385,7 +415,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Ricoh" data-name="ricoh m 320f">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Ricoh" data-ppm="32" data-papel="a4" data-name="ricoh m 320f">
         <div class="equipment-img">
           <img src="imagens/ricoh-m-320f.webp" alt="Ricoh M 320F" loading="lazy" decoding="async">
         </div>
@@ -403,7 +433,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Canon" data-name="canon maxify gx7010">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Canon" data-ppm="24" data-papel="a4" data-name="canon maxify gx7010">
         <div class="equipment-img">
           <img src="imagens/Canon_MAXIFY_GX7010.png" alt="Canon MAXIFY GX7010" loading="lazy" decoding="async">
         </div>
@@ -441,7 +471,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Konica Minolta" data-name="konica minolta bizhub c300i">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Konica Minolta" data-ppm="30" data-papel="a3" data-name="konica minolta bizhub c300i">
         <div class="equipment-img">
           <img src="imagens/konica-minolta-bizhub-c300i.webp" alt="Konica Minolta bizhub C300i" loading="lazy" decoding="async">
         </div>
@@ -499,7 +529,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-name="kyocera ecosys m5526cdw">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-ppm="26" data-papel="a4" data-name="kyocera ecosys m5526cdw">
         <div class="equipment-img">
           <img src="imagens/kyocera-ecosys-m5526cdw.webp" alt="Kyocera ECOSYS M5526cdw" loading="lazy" decoding="async">
         </div>
@@ -519,7 +549,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-name="kyocera ecosys ma3500cix">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-ppm="37" data-papel="a4" data-name="kyocera ecosys ma3500cix">
         <div class="equipment-img">
           <img src="imagens/Kyocera - ECOSYS MA3500cix (2).png" alt="Kyocera ECOSYS MA3500cix" loading="lazy" decoding="async">
         </div>
@@ -539,7 +569,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-name="kyocera ecosys ma4000cix">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-ppm="42" data-papel="a4" data-name="kyocera ecosys ma4000cix">
         <div class="equipment-img">
           <img src="imagens/kyocera-ecosys-ma4000cix.webp" alt="Kyocera ECOSYS MA4000cix" loading="lazy" decoding="async">
         </div>
@@ -559,7 +589,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-name="kyocera ecosys ma4000x/l">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-ppm="40" data-papel="a4" data-name="kyocera ecosys ma4000x/l">
         <div class="equipment-img">
           <img src="imagens/kyocera-ecosys-ma4000x-l.webp" alt="Kyocera ECOSYS MA4000x/L" loading="lazy" decoding="async">
         </div>
@@ -579,7 +609,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-name="kyocera ecosys ma4500ix">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-ppm="47" data-papel="a4" data-name="kyocera ecosys ma4500ix">
         <div class="equipment-img">
           <img src="imagens/Kyocera - ECOSYS MA4500ix.jpg" alt="Kyocera ECOSYS MA4500ix" loading="lazy" decoding="async">
         </div>
@@ -599,7 +629,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="impressora-color" data-brand="Kyocera" data-name="kyocera ecosys pa4000cx">
+      <article class="equipment-card reveal h-full" data-category="impressora-color" data-brand="Kyocera" data-ppm="42" data-papel="a4" data-name="kyocera ecosys pa4000cx">
         <div class="equipment-img">
           <img src="imagens/Kyocera ECOSYS PA4000cx.png" alt="Kyocera ECOSYS PA4000cx" loading="lazy" decoding="async">
         </div>
@@ -619,7 +649,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="impressora-color" data-brand="Kyocera" data-name="kyocera ecosys pa3500cx">
+      <article class="equipment-card reveal h-full" data-category="impressora-color" data-brand="Kyocera" data-ppm="37" data-papel="a4" data-name="kyocera ecosys pa3500cx">
         <div class="equipment-img">
           <img src="imagens/Kyocera ECOSYS PA3500cx.png" alt="Kyocera ECOSYS PA3500cx" loading="lazy" decoding="async">
         </div>
@@ -639,7 +669,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="impressora-color" data-brand="Canon" data-name="canon i-sensys x c1333p">
+      <article class="equipment-card reveal h-full" data-category="impressora-color" data-brand="Canon" data-ppm="33" data-papel="a4" data-name="canon i-sensys x c1333p">
         <div class="equipment-img">
           <img src="imagens/Canon i-SENSYS X C1333P.png" alt="Canon i-SENSYS X C1333P" loading="lazy" decoding="async">
         </div>
@@ -679,7 +709,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Canon" data-name="canon imagerunner advance dx c3326i">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Canon" data-ppm="26" data-papel="a3" data-name="canon imagerunner advance dx c3326i">
         <div class="equipment-img">
           <img src="imagens/Canon_imageRUNNER_ADVANCE_DX_C3326i.png" alt="Canon imageRUNNER ADVANCE DX C3326i" loading="lazy" decoding="async">
         </div>
@@ -699,7 +729,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Canon" data-name="canon imagerunner advance dx c3900i series">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Canon" data-ppm="35" data-papel="a3" data-name="canon imagerunner advance dx c3900i series">
         <div class="equipment-img">
           <img src="imagens/Canon - C3900i Series.png" alt="Canon imageRUNNER ADVANCE DX C3900i Series" loading="lazy" decoding="async">
         </div>
@@ -719,7 +749,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Canon" data-name="canon imagerunner ir1643i ii">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Canon" data-ppm="43" data-papel="a4" data-name="canon imagerunner ir1643i ii">
         <div class="equipment-img">
           <img src="imagens/Canon imageRUNNER 1643iF II.png" alt="Canon imageRUNNER iR1643i II" loading="lazy" decoding="async">
         </div>
@@ -737,7 +767,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Canon" data-name="canon imagerunner ir1643i">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Canon" data-ppm="43" data-papel="a4" data-name="canon imagerunner ir1643i">
         <div class="equipment-img">
           <img src="imagens/canon-imagerunner-ir1643if.webp" alt="Canon imageRUNNER iR1643i" loading="lazy" decoding="async">
         </div>
@@ -755,7 +785,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="impressora-pb" data-brand="Ricoh" data-name="ricoh p 311">
+      <article class="equipment-card reveal h-full" data-category="impressora-pb" data-brand="Ricoh" data-ppm="32" data-papel="a4" data-name="ricoh p 311">
         <div class="equipment-img">
           <img src="imagens/ricoh-p-311.webp" alt="Ricoh P 311" loading="lazy" decoding="async">
         </div>
@@ -774,7 +804,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-name="kyocera taskalfa 6004i">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-ppm="60" data-papel="a3" data-name="kyocera taskalfa 6004i">
         <div class="equipment-img">
           <img src="imagens/kyocera-taskalfa-6004i.webp" alt="Kyocera TASKalfa 6004i" loading="lazy" decoding="async">
         </div>
@@ -793,7 +823,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-name="kyocera taskalfa 6054ci">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-ppm="60" data-papel="a3" data-name="kyocera taskalfa 6054ci">
         <div class="equipment-img">
           <img src="imagens/kyocera-taskalfa-6054ci.webp" alt="Kyocera TASKalfa 6054ci" loading="lazy" decoding="async">
         </div>
@@ -813,7 +843,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-name="kyocera taskalfa mz6001ci">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-color" data-brand="Kyocera" data-ppm="60" data-papel="a3" data-name="kyocera taskalfa mz6001ci">
         <div class="equipment-img">
           <img src="imagens/kyocera-taskalfa-mz6001ci.webp" alt="Kyocera TASKalfa MZ6001ci" loading="lazy" decoding="async">
         </div>
@@ -834,7 +864,7 @@
         </div>
       </article>
 
-      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-name="kyocera taskalfa mz3200i">
+      <article class="equipment-card reveal h-full" data-category="multifuncionais-pb" data-brand="Kyocera" data-ppm="30" data-papel="a3" data-name="kyocera taskalfa mz3200i">
         <div class="equipment-img">
           <img src="imagens/kyocera-taskalfa-mz3200i.webp" alt="Kyocera TASKalfa MZ3200i" loading="lazy" decoding="async">
         </div>
@@ -991,6 +1021,6 @@
   <span>Falar no WhatsApp</span>
 </a>
 
-<script defer src="js/main.js?v=20261202a"></script>
+<script defer src="js/main.js?v=20261228a"></script>
 </body>
 </html>

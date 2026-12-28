@@ -230,6 +230,64 @@
   }
 
   // =====================
+  // Orçamento por máquina → WhatsApp
+  // =====================
+  function linkOrcamento(card, extra) {
+    const link = card.querySelector('.equipment-link');
+    const nome = card.querySelector('.equipment-name').textContent.trim();
+    const text = 'Olá! Vi no site e gostaria de um orçamento de locação: *' + nome + '*.' + (extra || '');
+    link.href = 'https://api.whatsapp.com/send?phone=5571996363349&text=' + encodeURIComponent(text);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Pedir orçamento no WhatsApp →';
+    link.setAttribute('aria-label', 'Pedir orçamento da ' + nome + ' no WhatsApp');
+  }
+
+  document.querySelectorAll('.equipment-card').forEach((card) => linkOrcamento(card));
+
+  // =====================
+  // Guia "Qual máquina serve para mim?"
+  // =====================
+  const guiaForm = document.getElementById('guiaForm');
+  if (guiaForm) {
+    // Cópia: os cards do resultado não podem entrar na próxima busca
+    const candidatas = Array.from(document.querySelectorAll('.equipment-card[data-ppm]'));
+
+    guiaForm.addEventListener('change', () => {
+      const data = new FormData(guiaForm);
+      const cor = data.get('cor');
+      const papel = data.get('papel');
+      if (!data.get('volume') || !cor || !papel) return;
+
+      // O volume vira velocidade mínima; quem imprime A3 também atende A4, mas fica depois
+      const indicadas = candidatas
+        .filter((c) =>
+          c.dataset.category.endsWith('-' + cor) &&
+          Number(c.dataset.ppm) >= Number(data.get('volume')) &&
+          (papel === 'a4' || c.dataset.papel === 'a3'))
+        .sort((a, b) =>
+          (papel === 'a4' ? b.dataset.papel.localeCompare(a.dataset.papel) : 0) ||
+          a.dataset.ppm - b.dataset.ppm)
+        .slice(0, 3);
+
+      const respostas = Array.from(guiaForm.querySelectorAll('input:checked'))
+        .map((i) => i.nextElementSibling.textContent);
+      const extra = '\n\nPáginas por mês: ' + respostas[0] + '\nCores: ' + respostas[1] + '\nPapel: ' + respostas[2];
+
+      document.getElementById('guiaStatus').textContent = indicadas.length === 1
+        ? 'Esta é a máquina indicada para você:'
+        : 'Estas são as ' + indicadas.length + ' máquinas indicadas para você:';
+      document.getElementById('guiaResultado').replaceChildren(...indicadas.map((c) => {
+        const card = c.cloneNode(true);
+        card.style.display = '';
+        card.classList.add('visible');
+        linkOrcamento(card, extra);
+        return card;
+      }));
+    });
+  }
+
+  // =====================
   // Orcamento Form → WhatsApp
   // =====================
   const orcamentoForm = document.getElementById('orcamentoForm');

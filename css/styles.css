@@ -1085,6 +1085,52 @@ ul, ol { list-style: none; }
 }
 
 /* ===========================
+   Guia "Qual máquina serve para mim?"
+   =========================== */
+.guia {
+  margin-bottom: 2.5rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.guia summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.guia summary span {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-fg);
+}
+
+.guia-pergunta {
+  margin: 1.25rem 0 0;
+  border: 0;
+  padding: 0;
+}
+
+.guia label {
+  position: relative;
+}
+
+.guia input:checked + .chip {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-primary-fg);
+}
+
+.guia input:focus-visible + .chip {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+#guiaStatus {
+  margin-top: 1.25rem;
+}
+
+/* ===========================
    Form
    =========================== */
 .form-label {
