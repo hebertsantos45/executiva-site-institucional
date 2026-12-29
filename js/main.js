@@ -20,7 +20,7 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!menuToggle.contains(e.target) && !mobileMenu.contains(e.target)) {
+      if (e.target.closest('.mobile-link') || (!menuToggle.contains(e.target) && !mobileMenu.contains(e.target))) {
         mobileMenu.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
       }
