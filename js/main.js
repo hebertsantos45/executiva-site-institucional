@@ -324,7 +324,7 @@
         '*Volume:* ' + volume + '\n' +
         (mensagem ? '*Mensagem:* ' + mensagem : '');
 
-      const url = 'https://api.whatsapp.com/send?phone=5571996363349&text=' + encodeURIComponent(text);
+      const url = 'https://api.whatsapp.com/send?phone=5571992270657&text=' + encodeURIComponent(text);
       window.open(url, '_blank', 'noopener,noreferrer');
     });
   }
